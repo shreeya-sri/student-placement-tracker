@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Project</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Add New Project</h1>
+    <div class="profile-card">
+        <form method="POST">
+            <div class="info-box">
+                <div class="label">Project Name</div>
+                <input type="text"
+                       name="name"
+                       required>
+            </div>
+            <br>
+            <div class="info-box">
+                <div class="label">Description</div>
+                <textarea name="description"
+                          rows="5"
+                          required></textarea>
+            </div>
+            <br>
+            <div class="info-box">
+                <div class="label">Technologies</div>
+                <input type="text"
+                       name="technologies"
+                       placeholder="HTML, CSS, JavaScript"
+                       required>
+            </div>
+            <br>
+            <div class="info-box">
+                <div class="label">Status</div>
+                <select name="status" required>
+                    <option value="">Select Status</option>
+                    <option value="Planning">
+                        Planning
+                    </option>
+                    <option value="In Progress">
+                        In Progress
+                    </option>
+                    <option value="Completed">
+                        Completed
+                    </option>
+                </select>
+            </div>
+            <br>
+            <div class="info-box">
+                <div class="label">GitHub Link</div>
+                <input type="url"
+                       name="github_link"
+                       placeholder="https://github.com/...">
+            </div>
+            <br>
+            <button type="submit">
+                Add Project
+            </button>
+        </form>
+    </div>
+    <a href="/">
+        ← Back to Dashboard
+    </a>
+</div>
+</body>
+</html>

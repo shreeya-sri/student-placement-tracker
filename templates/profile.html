@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Student Profile</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Student Profile</h1>
+    <div class="profile-card">
+        <h2>{{ student.name }}</h2>
+        <div class="info">
+            <div class="info-box">
+                <div class="label">Email</div>
+                <div class="value">{{ student.email }}</div>
+            </div>
+
+            <div class="info-box">
+                <div class="label">Date of Birth</div>
+                <div class="value">{{ student.dob }}</div>
+            </div>
+
+            <div class="info-box">
+                <div class="label">College</div>
+                <div class="value">{{ student.college }}</div>
+            </div>
+
+            <div class="info-box">
+                <div class="label">Branch</div>
+                <div class="value">{{ student.branch }}</div>
+            </div>
+
+            <div class="info-box">
+                <div class="label">Year</div>
+                <div class="value">{{ student.year }}</div>
+            </div>
+
+            <div class="info-box">
+                <div class="label">CGPA</div>
+                <div class="value">{{ student.cgpa }}</div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <a href="/">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+
+</html>

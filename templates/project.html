@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>{{ project.name }}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>{{ project.name }}</h1>
+
+    <div class="profile-card">
+
+        <h2>Project Details</h2>
+
+        <div class="info-box">
+
+            <div class="label">Description</div>
+
+            <p>{{ project.description }}</p>
+
+        </div>
+
+        <br>
+
+        <div class="info-box">
+
+            <div class="label">Technologies</div>
+
+            <p>{{ project.technologies }}</p>
+
+        </div>
+
+        <br>
+
+        <div class="info-box">
+
+            <div class="label">Status</div>
+
+            <p>{{ project.status }}</p>
+
+        </div>
+
+        {% if project.github_link %}
+
+            <br>
+
+            <div class="info-box">
+
+                <div class="label">GitHub</div>
+
+                <p>
+                    <a href="{{ project.github_link }}" target="_blank">
+                        View Project on GitHub →
+                    </a>
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <a href="/">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+
+</html>

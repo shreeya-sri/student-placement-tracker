@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Placement Tracker</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Placement Tracker</h1>
+
+    <p class="subtitle">
+        Track your placement preparation in one place
+    </p>
+
+    <!-- Student Profile -->
+<div class="profile-card">
+
+    <h2>Welcome, {{ student.name }}!</h2>
+
+    <div class="info">
+
+        <div class="info-box">
+            <div class="label">College</div>
+            <div class="value">{{ student.college }}</div>
+        </div>
+
+        <div class="info-box">
+            <div class="label">Branch</div>
+            <div class="value">{{ student.branch }}</div>
+        </div>
+
+        <div class="info-box">
+            <div class="label">Year</div>
+            <div class="value">{{ student.year }}</div>
+        </div>
+
+        <div class="info-box">
+            <div class="label">CGPA</div>
+            <div class="value">{{ student.cgpa }}</div>
+        </div>
+
+    </div>
+
+    <br>
+    <div class="a">
+        <a href="{{ url_for('profile', user_id=student.user_id) }}">
+        View Full Profile 
+        </a>
+    </div>
+
+</div>
+
+
+    <!-- Projects -->
+    <div class="profile-card">
+
+    <h2>My Projects </h2>
+
+    {% for project in projects %}
+
+        <div class="info-box">
+
+            <h3>{{ project.name }}</h3>
+
+            <p>{{ project.description }}</p>
+
+            <a href="{{ url_for('project', project_id=project.project_id) }}">
+                View Project 
+            </a>
+
+        </div>
+
+        <br>
+
+    {% endfor %}
+    <a href="{{ url_for('add_project') }}">
+                Add Project 
+            </a>
+    </div>
+    
+</div>
+
+</body>
+</html>
