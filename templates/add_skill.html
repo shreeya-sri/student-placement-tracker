@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Add Skill</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Add Skill</h1>
+
+    <form method="POST">
+
+        <label>Skill</label>
+        <input type="text"
+               name="skill_name"
+               placeholder="e.g. Python"
+               required>
+
+        <br><br>
+
+        <label>Proficiency</label>
+
+        <select name="proficiency" required>
+            <option value="">Select proficiency</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Add Skill</button>
+
+    </form>
+
+    <br>
+
+    <a href="/profile/{{ user_id }}">
+        ← Back to Profile
+    </a>
+
+</div>
+
+</body>
+
+</html>

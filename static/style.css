@@ -59,3 +59,21 @@ h1 {
     font-weight: bold;
     margin-top: 5px;
 }
+
+.edit-profile-link {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.profile-actions {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.skills-box {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 50%;
+}

@@ -45,10 +45,33 @@
                 <div class="value">{{ student.cgpa }}</div>
             </div>
 
-        </div>
+            <div class="info-box skills-box">
+    <div class="label">Skills</div>
 
+    <div class="value">
+        {% if skills %}
+            {% for skill in skills %}
+                <div>
+                    {{ skill.name }} — {{ skill.proficiency }}
+                </div>
+            {% endfor %}
+        {% else %}
+            No skills added yet.
+        {% endif %}
     </div>
+</div>
+        </div>
+        <div class="profile-actions">
+    <a href="/edit-profile/{{ student.user_id }}">
+        Edit Profile
+    </a>
 
+    <a href="/add-skill/{{ student.user_id }}">
+        Add Skills
+    </a>
+</div>
+</div>
+<div>
     <a href="/">
         ← Back to Dashboard
     </a>

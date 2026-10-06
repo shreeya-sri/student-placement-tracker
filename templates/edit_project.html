@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Project</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Edit Project</h1>
+
+    <form method="POST">
+
+        <label>Project Name</label>
+        <input type="text" name="name" value="{{ project.name }}" required>
+
+        <br><br>
+
+        <label>Description</label>
+        <textarea name="description" required>{{ project.description }}</textarea>
+
+        <br><br>
+
+        <label>Technologies</label>
+        <input type="text" name="technologies" value="{{ project.technologies }}" required>
+
+        <br><br>
+
+        <label>Status</label>
+        <select name="status">
+            <option value="In Progress" {% if project.status == "In Progress" %}selected{% endif %}>
+                In Progress
+            </option>
+
+            <option value="Completed" {% if project.status == "Completed" %}selected{% endif %}>
+                Completed
+            </option>
+
+            <option value="Planned" {% if project.status == "Planned" %}selected{% endif %}>
+                Planned
+            </option>
+        </select>
+
+        <br><br>
+
+        <label>GitHub Link</label>
+        <input type="text" name="github_link" value="{{ project.github_link }}">
+
+        <br><br>
+
+        <button type="submit">Save Changes</button>
+
+    </form>
+
+</body>
+</html>
