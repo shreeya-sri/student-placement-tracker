@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html>
 
@@ -13,6 +14,27 @@
 <div class="container">
 
     <h1>DSA Problem Tracker</h1>
+
+    <!-- DSA Progress -->
+    <div class="info-box">
+
+    <div class="label">DSA Progress</div>
+
+    <div class="value">
+        Solved: {{ solved_problems }} / {{ total_problems }}
+    </div>
+
+    <div class="value">
+        Progress: {{ progress }}%
+    </div>
+
+    <div class="progress-bar">
+        <div class="progress-fill"
+             style="width: {{ progress }}%;">
+        </div>
+    </div>
+
+</div>
 
     <div class="profile-card">
 
@@ -41,21 +63,21 @@
                     <div class="value">
                         {{ problem.difficulty }}
                     </div>
+
                     <div class="label">Status</div>
-<div class="value">
-    {{ problem.status }}
-</div>
+                    <div class="value">
+                        {{ problem.status }}
+                    </div>
 
-<form method="POST"
-      action="/solve-dsa/{{ problem.problem_id }}">
+                    <form method="POST"
+                          action="/solve-dsa/{{ problem.problem_id }}">
 
-    <button type="submit">
-        Mark as Solved
-    </button>
+                        <button type="submit">
+                            Mark as Solved
+                        </button>
 
-</form>
+                    </form>
 
-</form>
                     {% if problem.link %}
                         <a href="{{ problem.link }}"
                            target="_blank">
@@ -86,3 +108,4 @@
 </body>
 
 </html>
+```

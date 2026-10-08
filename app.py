@@ -506,6 +506,35 @@ def dsa():
 
     problem_rows = cursor.fetchall()
 
+    # Get total number of DSA problems
+    cursor.execute(
+        """
+        SELECT COUNT(*)
+        FROM DSA_PROBLEM;
+        """
+    )
+
+    total_problems = cursor.fetchone()[0]
+
+    # Get number of solved problems
+    cursor.execute(
+        """
+        SELECT COUNT(*)
+        FROM USER_PROBLEM
+        WHERE student_id = %s
+        AND status = 'Solved';
+        """,
+        (user_id,)
+    )
+
+    solved_problems = cursor.fetchone()[0]
+
+    # Calculate progress percentage
+    if total_problems > 0:
+        progress = round((solved_problems / total_problems) * 100)
+    else:
+        progress = 0
+
     cursor.close()
     conn.close()
 
@@ -524,7 +553,10 @@ def dsa():
 
     return render_template(
         "dsa.html",
-        problems=problems
+        problems=problems,
+        total_problems=total_problems,
+        solved_problems=solved_problems,
+        progress=progress
     )
 
 @app.route("/add-dsa", methods=["GET", "POST"])
