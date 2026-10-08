@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Add DSA Problem</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Add DSA Problem</h1>
+
+    <div class="profile-card">
+
+        <form method="POST">
+
+            <label>Problem Name</label>
+            <br>
+
+            <input type="text"
+                   name="problem_name"
+                   placeholder="e.g. Two Sum"
+                   required>
+
+            <br><br>
+
+            <label>Platform</label>
+            <br>
+
+            <input type="text"
+                   name="platform"
+                   placeholder="e.g. LeetCode"
+                   required>
+
+            <br><br>
+
+            <label>Topic</label>
+            <br>
+
+            <input type="text"
+                   name="topic"
+                   placeholder="e.g. Arrays"
+                   required>
+
+            <br><br>
+
+            <label>Difficulty</label>
+            <br>
+
+            <select name="difficulty" required>
+
+                <option value="">Select difficulty</option>
+
+                <option value="Easy">
+                    Easy
+                </option>
+
+                <option value="Medium">
+                    Medium
+                </option>
+
+                <option value="Hard">
+                    Hard
+                </option>
+
+            </select>
+
+            <br><br>
+
+            <label>Problem Link</label>
+            <br>
+
+            <input type="url"
+                   name="link"
+                   placeholder="https://...">
+
+            <br><br>
+
+            <button type="submit">
+                Add Problem
+            </button>
+
+        </form>
+
+    </div>
+
+    <br>
+
+    <a href="/dsa">
+        ← Back to DSA Tracker
+    </a>
+
+</div>
+
+</body>
+
+</html>

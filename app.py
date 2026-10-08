@@ -478,5 +478,140 @@ def add_skill(user_id):
         user_id=user_id
     )
 
+@app.route("/dsa")
+def dsa():
+
+    user_id = 1
+
+    conn = get_db_connection()
+    cursor = conn.cursor()
+
+    cursor.execute(
+        """
+        SELECT
+            DSA_PROBLEM.problem_id,
+            DSA_PROBLEM.problem_name,
+            DSA_PROBLEM.platform,
+            DSA_PROBLEM.topic,
+            DSA_PROBLEM.difficulty,
+            DSA_PROBLEM.link,
+            COALESCE(USER_PROBLEM.status, 'Not Attempted')
+        FROM DSA_PROBLEM
+        LEFT JOIN USER_PROBLEM
+        ON DSA_PROBLEM.problem_id = USER_PROBLEM.problem_id
+        AND USER_PROBLEM.student_id = %s;
+        """,
+        (user_id,)
+    )
+
+    problem_rows = cursor.fetchall()
+
+    cursor.close()
+    conn.close()
+
+    problems = []
+
+    for problem in problem_rows:
+        problems.append({
+            "problem_id": problem[0],
+            "name": problem[1],
+            "platform": problem[2],
+            "topic": problem[3],
+            "difficulty": problem[4],
+            "link": problem[5],
+            "status": problem[6]
+        })
+
+    return render_template(
+        "dsa.html",
+        problems=problems
+    )
+
+@app.route("/add-dsa", methods=["GET", "POST"])
+def add_dsa():
+
+    if request.method == "POST":
+
+        problem_name = request.form["problem_name"]
+        platform = request.form["platform"]
+        topic = request.form["topic"]
+        difficulty = request.form["difficulty"]
+        link = request.form["link"]
+
+        conn = get_db_connection()
+        cursor = conn.cursor()
+
+        cursor.execute(
+            """
+            INSERT INTO DSA_PROBLEM
+            (problem_name, platform, topic, difficulty, link)
+            VALUES (%s, %s, %s, %s, %s);
+            """,
+            (
+                problem_name,
+                platform,
+                topic,
+                difficulty,
+                link
+            )
+        )
+
+        conn.commit()
+
+        cursor.close()
+        conn.close()
+
+        return redirect("/dsa")
+
+    return render_template("add_dsa.html")
+@app.route("/solve-dsa/<int:problem_id>", methods=["POST"])
+def solve_dsa(problem_id):
+
+    user_id = 1
+
+    conn = get_db_connection()
+    cursor = conn.cursor()
+
+    cursor.execute(
+        """
+        SELECT *
+        FROM USER_PROBLEM
+        WHERE student_id = %s
+        AND problem_id = %s;
+        """,
+        (user_id, problem_id)
+    )
+
+    existing_problem = cursor.fetchone()
+
+    if existing_problem:
+        cursor.execute(
+            """
+            UPDATE USER_PROBLEM
+            SET status = %s,
+                date_solved = CURRENT_DATE
+            WHERE student_id = %s
+            AND problem_id = %s;
+            """,
+            ("Solved", user_id, problem_id)
+        )
+
+    else:
+        cursor.execute(
+            """
+            INSERT INTO USER_PROBLEM
+            (student_id, problem_id, status, date_solved)
+            VALUES (%s, %s, %s, CURRENT_DATE);
+            """,
+            (user_id, problem_id, "Solved")
+        )
+
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+    return redirect("/dsa")
+
 if __name__ == "__main__":
     app.run(debug=True)

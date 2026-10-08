@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>DSA Tracker</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>DSA Problem Tracker</h1>
+
+    <div class="profile-card">
+
+        {% if problems %}
+
+            {% for problem in problems %}
+
+                <div class="info-box">
+
+                    <div class="label">Problem</div>
+                    <div class="value">
+                        {{ problem.name }}
+                    </div>
+
+                    <div class="label">Platform</div>
+                    <div class="value">
+                        {{ problem.platform }}
+                    </div>
+
+                    <div class="label">Topic</div>
+                    <div class="value">
+                        {{ problem.topic }}
+                    </div>
+
+                    <div class="label">Difficulty</div>
+                    <div class="value">
+                        {{ problem.difficulty }}
+                    </div>
+                    <div class="label">Status</div>
+<div class="value">
+    {{ problem.status }}
+</div>
+
+<form method="POST"
+      action="/solve-dsa/{{ problem.problem_id }}">
+
+    <button type="submit">
+        Mark as Solved
+    </button>
+
+</form>
+
+</form>
+                    {% if problem.link %}
+                        <a href="{{ problem.link }}"
+                           target="_blank">
+                            Solve Problem →
+                        </a>
+                    {% endif %}
+
+                </div>
+
+                <br>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No DSA problems added yet.</p>
+
+        {% endif %}
+
+    </div>
+
+    <a href="/">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+
+</html>
